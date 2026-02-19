@@ -31,8 +31,8 @@ async def get_help(message: Message):
 @router.callback_query(F.data == 'voice')
 async def random_fact(call: CallbackQuery):
     facts=[
-        "суммарно наши отношения длятся больше года",
-        "ты первая девушка, которой я начал делать такие дорогие подарки. И кстати, я не жалею что дарил тебе их, будет возможность - будут тысячи таких моментов",
+        "We are together for one year",
+        "You are the first girl who i make such expensive gifts to. If i have an opportunity - i will do it again! ",
         "наше мемное слово в прошлых отношениях - шишпидишпдр, в этих - млеплю",
         "если ты молчишь - я начинаю думать, что ты обижаешься. Это страшно...",
         "я ОООЧЕНЬ люблю водить нас куда-то. Я обожаю ходить с тобой в Мак или покупать вкусняшки и кушать вместе!",
@@ -112,3 +112,4 @@ async def returning(call: CallbackQuery):
     await call.message.answer('Возвращаю в меню...',reply_markup=kb.menu_kb())
 
     await call.answer()
+
