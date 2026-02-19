@@ -5,22 +5,18 @@ from aiogram.filters import CommandStart, Command
 from aiogram.types import Message, CallbackQuery, FSInputFile
 from pathlib import Path
 
-base_dir = Path(__file__).resolve().parent.parent
-voice_path = base_dir / 'loveVoice.ogg'
-
-errortext = 'К сожалению, некоторые функции пока что плохо работают. В дальнейшем бот будет обновляться, так что функции снова будут работать! Выбери что-то другое)'
 
 import keyboard as kb
 router = Router()
 
 wdilu = [
-        'твоя улыбка самая милая из всех что я видел 🫶', 
-        'твои глаза самые прекрасные из тех что на меня смотрели ❤️', 
-        'твой характер милый, но чуть-чуть боевой 💋😝', 
-        'твоя поддержка самая важная для меня ☺️', 
-        'ты есть, этого достаточно чтобы тебя любить 🫶',
-        'ты вкусняшка 😋',
-        "твои объятия самые тёплые 🫂"
+        'Your smile is the best thing i have seen in my life 🫶', 
+        'Your eyes is the best which looked at me ❤️', 
+        'You are cute, but a little bit crazy 💋😝', 
+        'Your support is the most important thing i have ☺️', 
+        'for no reason, i do not need reasons to love you 🫶',
+        'you are sweety 😋',
+        "your hugs are the warmest 🫂"
     ]
 
 
@@ -114,4 +110,5 @@ async def yess(call: CallbackQuery):
 @router.callback_query(F.data == 'ReturnMenu')
 async def returning(call: CallbackQuery):
     await call.message.answer('Возвращаю в меню...',reply_markup=kb.menu_kb())
+
     await call.answer()
