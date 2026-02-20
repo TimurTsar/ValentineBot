@@ -9,6 +9,8 @@ from pathlib import Path
 import keyboard as kb
 router = Router()
 
+
+#this list is important for our function "Why do i love you?"
 wdilu = [
         'Your smile is the best thing i have seen in my life 🫶', 
         'Your eyes is the best which looked at me ❤️', 
@@ -20,41 +22,33 @@ wdilu = [
     ]
 
 
-########################################################
-
-
-#простенькая команда /хелп
-@router.message(Command('help'))
-async def get_help(message: Message):
-    await message.answer('')
-
+#so, this function takes random fact from list and send it to user
 @router.callback_query(F.data == 'voice')
 async def random_fact(call: CallbackQuery):
     facts=[
         "We are together for one year",
         "You are the first girl who i make such expensive gifts to. If i have an opportunity - i will do it again! ",
-        "наше мемное слово в прошлых отношениях - шишпидишпдр, в этих - млеплю",
-        "если ты молчишь - я начинаю думать, что ты обижаешься. Это страшно...",
-        "я ОООЧЕНЬ люблю водить нас куда-то. Я обожаю ходить с тобой в Мак или покупать вкусняшки и кушать вместе!",
-        "на 2-3 месяце отношений, мы уже продумали совместную жизнь в Киеве. Дай бог чтоб мы смогли!!!"
+        "if you are silent - i start thinking that you are furious at me",
+        "I do like going somewhere with you. I love visiting cafes and reastaurants",
+        "since 2 months of relationships we started to plan our life in capital city :)"
 
     ]
-    await call.message.edit_text('Интересный факт о наших отношениях: '+random.choice(facts),reply_markup=kb.menu_kb())
+    await call.message.edit_text('Interesting fact about our relationships: '+random.choice(facts),reply_markup=kb.menu_kb())
     await call.answer()
 
 
 
 
-#кнопка "почему я тебя люблю"
+#the same construction. we have list "wdilu" and it takes random reason and send it to user
 @router.callback_query(F.data == 'love')
 async def love(callback: CallbackQuery):
     
-    await callback.message.edit_text('Я тебя люблю, потому что '+random.choice(wdilu), reply_markup=kb.menu_kb())
+    await callback.message.edit_text('I love you, because '+random.choice(wdilu), reply_markup=kb.menu_kb())
     await callback.answer()
 
 
 
-#кнопка "случайное фото"
+#the same, but instead of phrases it sends random photo from folder with photos
 @router.callback_query(F.data == "photo")
 async def send_random_photo(call: CallbackQuery):
     PHOTOS_DIR = "photos"
@@ -65,7 +59,7 @@ async def send_random_photo(call: CallbackQuery):
     ]
 
     if not photos:
-        await call.message.answer("Фоток пока нет 😢")
+        await call.message.answer("Out of order. Try again later 😢")
         await call.answer()
         return
 
@@ -74,7 +68,7 @@ async def send_random_photo(call: CallbackQuery):
 
     await call.message.answer_photo(
         photo=FSInputFile(photo_path),
-        caption="📸 Наш момент 💘", reply_markup=kb.photo_kb()
+        caption="📸 Our moment 💘", reply_markup=kb.photo_kb()
     )
     await call.answer()
 
@@ -83,14 +77,16 @@ async def send_random_photo(call: CallbackQuery):
 @router.callback_query(F.data == 'help')
 async def give_help(call: CallbackQuery):
     await call.message.edit_text(
-        'Я - валентинка Маргориты! Только Марго может посмотреть мое содержимое, поскольку на валентинке стоит пароль. \nФункция "Почему я тебя люблю?"  рассказывает о всех причинах, почему я тебя люблю; функция "фото" показывает случайное фото (бот сам решает, что показать); Функция "Факты об отношениях" показывает случайный факт о нас с тобой; функция "Почтовый ящик" включает в себя твой почтовый ящик, где я буду тебе присылать сообщения. Хорошего дня!' ,reply_markup=kb.menu_kb())
+        'This button explains all functions in this bot' ,reply_markup=kb.menu_kb())
     await call.answer()
 
 ########################################
 
+
+#this button is in function ''
 @router.callback_query(F.data == 'returntomenu')
 async def returntomenu(call: CallbackQuery):
-    await call.message.answer('Возвращаю в меню',reply_markup=kb.menu_kb())
+    await call.message.answer('Returning to menu...',reply_markup=kb.menu_kb())
 
 
 
@@ -112,4 +108,5 @@ async def returning(call: CallbackQuery):
     await call.message.answer('Возвращаю в меню...',reply_markup=kb.menu_kb())
 
     await call.answer()
+
 
