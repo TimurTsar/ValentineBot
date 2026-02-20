@@ -96,17 +96,18 @@ async def returntomenu(call: CallbackQuery):
 
 @router.callback_query(F.data == 'mailbox')
 async def yes(call: CallbackQuery):
-    await call.message.answer('На твоем почтовом ящике есть сообщение! Хочешь прочесть?',reply_markup=kb.mailbox_kb())
+    await call.message.answer('There is one letter in your mailbox. Do you want to read it?',reply_markup=kb.mailbox_kb())
     await call.answer()
 
 @router.callback_query(F.data == 'Yes')
 async def yess(call: CallbackQuery):
-    await call.message.answer('Дата: 14.02.2026\nот кого: Тимур\nКому: Маргорите\n\nДорогая Маргоша! Я поздравляю тебя с днем влюбленніх, с 14 февраля. Не буду говорить много, хочу лишь сказать что ты самая красивая, самая лучшая и самая любимая девушка на свете! Я тебя очень сильно люблю, я уверен что мы с тобой доживем до нашей свадьбы. В прошлых отношениях не получилось, но в этих точно получится!!! Люблю тебя максимально ❤️❤️❤️💋💋💋\n\nТимур.')
+    await call.message.answer('Here is the letter')
 
 @router.callback_query(F.data == 'ReturnMenu')
 async def returning(call: CallbackQuery):
-    await call.message.answer('Возвращаю в меню...',reply_markup=kb.menu_kb())
+    await call.message.answer('opening menu...',reply_markup=kb.menu_kb())
 
     await call.answer()
+
 
 
